@@ -1,14 +1,13 @@
-/* Recurring delete/retype, paused offscreen, in hidden tabs, or by the reader. */
+/* Recurring delete/retype, paused offscreen or in hidden tabs. */
 (() => {
   const hero = document.querySelector('.hero');
   const lines = [...document.querySelectorAll('[data-type-target]')];
-  const button = document.querySelector('#hero-motion-toggle');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!hero || !lines.length) return;
   const timers = new Set();
   const states = lines.map(line => ({line, index:0, text:line.dataset.typeTarget,
     choices:(line.dataset.typeOptions || line.dataset.typeTarget).split('|')}));
-  let visible = false, paused = false, running = false, gone = false;
+  let visible = false, running = false, gone = false;
   const later = (callback, delay) => {
     const timer = setTimeout(() => { timers.delete(timer); callback(); }, delay);
     timers.add(timer);
@@ -44,19 +43,11 @@
     erase();
   }
   function sync() {
-    if (button) button.hidden = motion.matches;
-    if (gone || !visible || paused || motion.matches || document.hidden) return stop();
+    if (gone || !visible || motion.matches || document.hidden) return stop();
     if (running) return;
     running = true;
     states.forEach((state, index) => later(() => rewrite(state), 2000 + index * 600));
   }
-  button?.addEventListener('click', () => {
-    paused = !paused;
-    button.setAttribute('aria-pressed', String(paused));
-    button.textContent = paused ? 'Play animation' : 'Pause animation';
-    document.dispatchEvent(new CustomEvent('breadmaker-motion-change', {detail:{paused}}));
-    sync();
-  });
   const observer = new IntersectionObserver(entries => {
     visible = entries.some(entry => entry.isIntersecting); sync();
   }, {threshold:.25});
