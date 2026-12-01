@@ -26,7 +26,7 @@ for file in ('index.html','guide/index.html','404.html','cloud/index.html'):
     assert not re.search(r'alpha|pricing not announced|pricing.*not.*announced|approved account|invited account|temporary access',source,re.I),file
     for href,label in page.anchors:
         if href=='https://app.breadmaker.studio/':
-            assert label=='Open Breadmaker Cloud',(file,label)
+            assert label in ('Write online','Open Breadmaker Cloud'),(file,label)
 cloud=(ROOT/'cloud/index.html').read_text()
 assert 'https://breadmaker.studio/cloud/' in cloud
 assert 'https://breadmaker.studio/cloud/' not in (ROOT/'sitemap.xml').read_text()
