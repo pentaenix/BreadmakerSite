@@ -5,7 +5,6 @@
 .thought-field .thought{position:absolute;display:block;inset:auto;max-width:none;margin:0;animation:none!important;translate:none;transform:none!important;will-change:auto;opacity:0;visibility:hidden;color:var(--muted,#62665e);font-size:clamp(11px,1.05vw,15px);line-height:1.45;white-space:nowrap;pointer-events:none;text-align:left;border:0;background:none;box-shadow:none}
 .thought-field .thought:nth-child(4n){font-size:clamp(10px,.9vw,13px)}
 .thought-field .thought.is-placed{visibility:visible}
-.download-inner>.download-browser-benefit{max-width:32em;line-height:1.5;text-wrap:pretty}
 
 /* Feature names are a list, not inert pill-shaped controls. */
 .feature-crumbs{list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;padding:0;margin:24px 0 0;color:#515d4c;font-size:12px;line-height:1.6}
